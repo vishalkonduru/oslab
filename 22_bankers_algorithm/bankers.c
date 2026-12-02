@@ -1,0 +1,4 @@
+#include <stdio.h>
+#define P 10
+#define R 10
+int main(void){int n,m,a[P][R],mx[P][R],need[P][R],v[R],done[P]={0},seq[P],k=0;printf("Processes (1-10): ");scanf("%d",&n);printf("Resource types (1-10): ");scanf("%d",&m);if(n<1||n>P||m<1||m>R)return 1;puts("Allocation matrix:");for(int i=0;i<n;i++)for(int j=0;j<m;j++)scanf("%d",&a[i][j]);puts("Maximum matrix:");for(int i=0;i<n;i++)for(int j=0;j<m;j++){scanf("%d",&mx[i][j]);if(mx[i][j]<a[i][j])return 1;need[i][j]=mx[i][j]-a[i][j];}puts("Available vector:");for(int j=0;j<m;j++)scanf("%d",&v[j]);while(k<n){int found=0;for(int i=0;i<n;i++)if(!done[i]){int ok=1;for(int j=0;j<m;j++)if(need[i][j]>v[j])ok=0;if(ok){for(int j=0;j<m;j++)v[j]+=a[i][j];seq[k++]=i;done[i]=1;found=1;}}if(!found)break;}if(k==n){printf("SAFE sequence: ");for(int i=0;i<n;i++)printf("P%d%s",seq[i],i==n-1?"\n":" -> ");}else puts("UNSAFE state: no safe sequence");return 0;}

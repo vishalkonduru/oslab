@@ -1,0 +1,2 @@
+#include <stdio.h>
+int main(void){int n,b[20],w[20],t[20];float sw=0,st=0;printf("Number of processes: ");scanf("%d",&n);if(n<1||n>20)return 1;for(int i=0;i<n;i++){printf("Burst P%d: ",i+1);scanf("%d",&b[i]);if(b[i]<0)return 1;}w[0]=0;for(int i=1;i<n;i++)w[i]=w[i-1]+b[i-1];for(int i=0;i<n;i++){t[i]=w[i]+b[i];sw+=w[i];st+=t[i];printf("P%d BT=%d WT=%d TAT=%d\n",i+1,b[i],w[i],t[i]);}printf("Average WT=%.2f TAT=%.2f\n",sw/n,st/n);return 0;}
